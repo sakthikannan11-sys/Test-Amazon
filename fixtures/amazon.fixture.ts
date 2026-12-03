@@ -4,6 +4,7 @@ import { HomePage } from '../pages/amazon/home.page';
 import { ProductPage } from '../pages/amazon/product.page';
 import { SearchResultsPage } from '../pages/amazon/search-results.page';
 
+
 type AmazonFixtures = {
   homePage: HomePage;
   searchResultsPage: SearchResultsPage;
