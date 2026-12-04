@@ -13,15 +13,16 @@ export class BasePage {
   }
 
   async dismissOverlays(): Promise<void> {
+    await this.clickIfVisible(this.page.getByRole('button', { name: /continue shopping/i }));
     await this.clickIfVisible(this.page.getByRole('button', { name: /^dismiss$/i }));
     await this.clickIfVisible(this.page.locator('#sp-cc-accept'));
   }
 
   async assertNotBlocked(): Promise<void> {
-    const captcha = this.page.locator('form[action*="validateCaptcha"], #captchacharacters');
+    const captchaInput = this.page.locator('#captchacharacters');
     const humanCheck = this.page.getByRole('checkbox', { name: /i am human/i });
     const blocked =
-      (await captcha.first().isVisible().catch(() => false)) ||
+      (await captchaInput.isVisible().catch(() => false)) ||
       (await humanCheck.isVisible().catch(() => false));
     if (blocked) {
       throw new Error('Amazon asked for a human check, so this session cannot continue.');

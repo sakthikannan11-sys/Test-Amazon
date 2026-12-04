@@ -10,7 +10,12 @@ export class SearchResultsPage extends BasePage {
   async openResult(index = 0): Promise<void> {
     const title = this.resultTitle(index);
     await title.scrollIntoViewIfNeeded();
-    await title.click();
+    const href = await title.locator('xpath=ancestor::a[1]').getAttribute('href');
+    if (!href) {
+      throw new Error('Search result has no product link');
+    }
+
+    await this.page.goto(href);
     await this.dismissOverlays();
     await this.assertNotBlocked();
   }
